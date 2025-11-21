@@ -20,7 +20,9 @@
     ],
     "paths": {
       "@/*": ["./src/*"],
-      "@/store": ["./src/app/store/index.tsx"],
+      "@/store/*": ["./src/app/store/*"],
+      "@/lib/*": ["./src/app/lib/*"],
+      "@/api/*": ["./src/app/api/*"]
     }
   },
   "include": [

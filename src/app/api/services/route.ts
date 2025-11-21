@@ -1,3 +1,7 @@
+export type ServicesResponse = {
+    services: { id: string; name: string }[];
+  };
+  
 export const GET = async () => {
     
     return Response.json({
