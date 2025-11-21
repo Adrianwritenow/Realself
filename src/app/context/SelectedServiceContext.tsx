@@ -20,7 +20,7 @@ const SelectedServiceContext = createContext<ServiceContextType>(defaultContext)
 
 export function SelectedServiceProvider({ children }: { children: React.ReactNode }) {
   const [service, setService] = useState<Service | null>(null);
-
+  console.log("SelectedServiceProvider", service);
   return (
     <SelectedServiceContext.Provider value={{ service, setService }}>
       {children}
