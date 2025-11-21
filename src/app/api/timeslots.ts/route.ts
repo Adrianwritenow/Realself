@@ -1,3 +1,8 @@
+export type TimeslotsResponse = {
+    serviceId: string;
+    timeslots: string[];
+  };
+  
 export const GET = async (request: Request) => {
     const { searchParams } = new URL(request.url);
     const serviceId = searchParams.get("serviceId");
