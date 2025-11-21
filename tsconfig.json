@@ -22,7 +22,8 @@
       "@/*": ["./src/*"],
       "@/store/*": ["./src/app/store/*"],
       "@/lib/*": ["./src/app/lib/*"],
-      "@/api/*": ["./src/app/api/*"]
+      "@/api/*": ["./src/app/api/*"],
+      "@/components/*": ["./src/app/components/*"]
     }
   },
   "include": [
