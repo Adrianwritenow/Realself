@@ -42,7 +42,7 @@ export default function Modal({ open, onClose, title, children }: Props) {
     <dialog
       ref={dialogRef}
       onClick={handleBackdropClick}
-      className="backdrop:bg-black/50 bg-transparent p-0 max-w-md w-full"
+      className="backdrop:bg-black/50 bg-transparent p-0 max-w-md w-full inset-0 fixed m-auto"
     >
       <div className="bg-white rounded-lg shadow-xl">
         <div className="flex items-center justify-between px-6 py-4 border-b">

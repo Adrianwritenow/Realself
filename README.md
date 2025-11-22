@@ -1,36 +1,103 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Booking App
 
-## Getting Started
+### Installation
 
-First, run the development server:
+```bash
+npm install
+```
+
+### Development
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) to view the app.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Production Build
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+## Testing
 
-To learn more about Next.js, take a look at the following resources:
+This project uses [Vitest](https://vitest.dev/) with [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/) for component testing.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Run Tests
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+# Run tests in watch mode
+npm run test
 
-## Deploy on Vercel
+# Run tests once (CI mode)
+npm run test:run
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## State Management
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This application demonstrates two approaches to state management, showcasing when to use each pattern. I included both intentionally to demonstrate my experience with each:
+
+### 1. React Context API
+
+**Location**: `src/app/context/SelectedServiceContext.tsx`
+
+Used for lightweight, component-tree-scoped state that doesn't require complex logic.
+
+```tsx
+// Provider wraps the app in layout.tsx
+<SelectedServiceProvider>
+  {children}
+</SelectedServiceProvider>
+
+// Usage in components
+const { service, setService } = useSelectedService();
+```
+
+**Use Case**: Sharing the currently selected service across components without prop drilling.
+
+**Why Context?**
+- Simple read/write state
+- No complex state transitions
+- Scoped to a specific feature (service selection)
+- Avoids prop drilling through the component tree
+
+### 2. Redux Toolkit
+
+**Location**: `src/app/store/`
+
+```
+store/
+├── index.tsx           # Store configuration
+├── hooks.ts            # Typed useDispatch and useSelector hooks
+└── slices/
+    └── bookingSlice.tsx  # Booking state slice
+```
+
+Used for more complex state that benefits from:
+- Predictable state updates with reducers
+- DevTools for debugging
+- Middleware support
+- Centralized state logic
+
+
+**When to choose Redux over Context:**
+- Complex state logic with multiple related actions
+- Need for middleware (async thunks, logging, persistence)
+- State shared across many unrelated components
+- Debugging with Redux DevTools is valuable
+- Large applications where predictable state updates matter
+
+For this booking app, Context is totally fine since the state requirements are simple. Redux is included to demonstrate the setup pattern and familiarity with the tool for larger applications.
+
+### Provider Architecture
+This ensures all client components have access to shared state while keeping the layout as a Server Component.
+
+## Key Features
+
+### Server Components
+Pages (`page.tsx`) are Server Components that fetch data on the server
+
+### Loading States
+Each route has a `loading.tsx` file that displays skeleton UI during data fetching:

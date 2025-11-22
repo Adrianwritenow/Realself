@@ -19,6 +19,7 @@ export const GET = async (request: Request) => {
             { id: "3", date: "2025-01-12", time: "13:00" },
             { id: "4", date: "2025-01-12", time: "15:00" },
         ];
+  
     
     return Response.json({
       serviceId,

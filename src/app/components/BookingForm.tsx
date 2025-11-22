@@ -1,14 +1,13 @@
 "use client";
 
-import { useState } from "react";
-
 import Button from "@/components/ui/Button";
 import Input from "@/components/ui/Input";
 import Modal from "@/components/ui/Modal";
 import Select from "@/components/ui/Select";
-import { Timeslot } from "@/app/api/timeslots.ts/route";
+import { Service } from "@/app/api/services/route";
+import { Timeslot } from "@/app/api/timeslots/route";
 import { useForm } from "react-hook-form";
-import { useSelectedService } from "@/app/context/SelectedServiceContext";
+import { useState } from "react";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 
@@ -19,6 +18,7 @@ const bookingSchema = z.object({
     .max(50, "Name is too long"),
   email: z
     .string()
+    .min(1, "Email is required")
     .email("Invalid email address")
     .max(100, "Email is too long"),
   timeslot: z
@@ -29,11 +29,11 @@ const bookingSchema = z.object({
 type BookingFormData = z.infer<typeof bookingSchema>;
 
 interface Props {
-  timeslots: Timeslot[] | undefined;
+  timeslots: Timeslot[];
+  service: Service;
 }
 
-export default function BookingForm({ timeslots = [] }: Props) {
-  const { service } = useSelectedService();
+export default function BookingForm({ timeslots, service }: Props) {
   const [open, setOpen] = useState(false);
 
   const {
@@ -44,16 +44,7 @@ export default function BookingForm({ timeslots = [] }: Props) {
     resolver: zodResolver(bookingSchema),
   });
 
-  if (!service) {
-    return (
-      <div className="text-center py-8 text-gray-500">
-        No service selected. Please go back and select a service.
-      </div>
-    );
-  }
-
   const onSubmit = async (data: BookingFormData) => {
-    // Simulate API call
     await new Promise((resolve) => setTimeout(resolve, 500));
     console.log("Booking submitted:", data);
     setOpen(true);
